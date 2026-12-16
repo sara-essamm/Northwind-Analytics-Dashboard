@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Performance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="{{ url_for('monthly_revenue_page') }}">Monthly Revenue</a>
+        <a href="{{ url_for('category_revenue_page') }}">Categories</a>
+        <a href="{{ url_for('customer_revenue_page') }}">Customers</a>
+        <a href="{{ url_for('employee_performance_page') }}">Employees</a>
+    </nav>
+
+    <h1>Employee Performance Analysis</h1>
+
+    <div class="chart-container">
+        {{ employee_chart | safe }}
+    </div>
+
+    <a class="back-link" href="{{ url_for('home') }}">
+        Back to Dashboard
+    </a>
+    <h2>Employee Performance Details</h2>
+
+<div class="chart-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Total Orders</th>
+                <th>Total Customers</th>
+                <th>Total Units</th>
+                <th>Total Revenue</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for employee in employee_records %}
+            <tr>
+                <td>{{ employee.employee_name }}</td>
+                <td>{{ employee.total_orders }}</td>
+                <td>{{ employee.total_customers }}</td>
+                <td>{{ employee.total_units }}</td>
+                <td>{{ "{:,.2f}".format(employee.total_revenue) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

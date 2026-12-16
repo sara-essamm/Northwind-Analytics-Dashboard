@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Northwind Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar">
+    <a href="{{ url_for('home') }}">Dashboard</a>
+
+    <a href="{{ url_for('monthly_revenue_page') }}">
+        Monthly Revenue
+    </a>
+
+    <a href="{{ url_for('category_revenue_page') }}">
+        Categories
+    </a>
+
+    <a href="{{ url_for('customer_revenue_page') }}">
+        Customers
+    </a>
+    <a href="{{ url_for('employee_performance_page') }}">
+    Employees
+</a>
+</nav>
+
+    <h1>Northwind Analytics Dashboard</h1>
+
+    <h2>Key Performance Indicators</h2>
+
+    <div class="kpi-container">
+
+        <div class="kpi-card">
+            <h3>Total Revenue</h3>
+            <p>{{ "{:,.2f}".format(kpis.total_revenue) }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Total Orders</h3>
+            <p>{{ kpis.total_orders }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Total Customers</h3>
+            <p>{{ kpis.total_customers }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Total Units Sold</h3>
+            <p>{{ "{:,.0f}".format(kpis.total_units_sold) }}</p>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Average Order Value</h3>
+            <p>{{ "{:,.2f}".format(kpis.avg_order_value) }}</p>
+        </div>
+
+    </div>
+
+    <h2>
+        <a href="{{ url_for('monthly_revenue_page') }}">
+            Monthly Revenue Trend
+        </a>
+    </h2>
+
+    <div class="chart-container">
+        {{ monthly_chart | safe }}
+    </div>
+
+    <h2>
+    <a href="{{ url_for('category_revenue_page') }}">
+        Revenue by Category
+    </a>
+</h2>
+
+    <div class="chart-container">
+        {{ category_chart | safe }}
+    </div>
+
+<h2>Category Revenue Details</h2>
+
+<div class="chart-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Total Orders</th>
+                <th>Total Units</th>
+                <th>Total Revenue</th>
+                <th>Revenue Share (%)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for category in category_records %}
+            <tr>
+                <td>{{ category.category_name }}</td>
+                <td>{{ category.total_orders }}</td>
+                <td>{{ category.total_units }}</td>
+                <td>{{ "{:,.2f}".format(category.total_revenue) }}</td>
+                <td>{{ "{:.2f}".format(category.revenue_share) }}%</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+    <h2>
+    <a href="{{ url_for('customer_revenue_page') }}">
+        Top 10 Customers by Revenue
+    </a>
+</h2>
+
+    <div class="chart-container">
+        {{ customer_chart | safe }}
+    </div>
+    <h2>
+    <a href="{{ url_for('employee_performance_page') }}">
+        Employee Performance
+    </a>
+</h2>
+
+<div class="chart-container">
+    {{ employee_chart | safe }}
+</div>
+
+</body>
+</html>

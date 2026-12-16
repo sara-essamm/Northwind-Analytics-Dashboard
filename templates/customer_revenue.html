@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Revenue Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Top 10 Customers by Revenue</h1>
+
+    <div class="chart-container">
+        {{ customer_chart | safe }}
+    </div>
+
+    <a class="back-link" href="{{ url_for('home') }}">
+    ← Back to Dashboard
+</a>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Revenue Analysis</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Revenue by Category</h1>
+
+    <div class="chart-container">
+        {{ category_chart | safe }}
+    </div>
+
+    <h2>Category Revenue Details</h2>
+
+    <div class="chart-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Total Orders</th>
+                    <th>Total Units</th>
+                    <th>Total Revenue</th>
+                    <th>Revenue Share (%)</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for category in category_records %}
+                <tr>
+                    <td>{{ category.category_name }}</td>
+                    <td>{{ category.total_orders }}</td>
+                    <td>{{ category.total_units }}</td>
+                    <td>{{ "{:,.2f}".format(category.total_revenue) }}</td>
+                    <td>{{ "{:.2f}".format(category.revenue_share) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a class="back-link" href="{{ url_for('home') }}">
+        ← Back to Dashboard
+    </a>
+
+</body>
+</html>
